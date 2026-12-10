@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projector Throw Distance Calculator – Screen Size & Throw Ratio</title>
+<meta name="description" content="Free projector throw distance calculator: find how far to place your projector for a 100-inch screen, or how big the picture is from any distance. Works with any throw ratio and aspect ratio.">
+<link rel="canonical" href="https://yashtandon007.github.io/projector-throw-calculator/">
+<meta property="og:title" content="Projector Throw Distance Calculator">
+<meta property="og:description" content="How far back for a 100-inch picture? Calculate projector distance, screen size and throw ratio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashtandon007.github.io/projector-throw-calculator/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Projector Throw Distance Calculator",
+      "url": "https://yashtandon007.github.io/projector-throw-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "Projector Setup: Throw & Focus (BeamFit)",
+      "operatingSystem": "Android",
+      "applicationCategory": "UtilitiesApplication",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.globalapps.beamfit",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How do I calculate projector throw distance?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Multiply the picture width by the projector's throw ratio. Distance = throw ratio × image width. For example, a 1.2:1 projector needs 1.2 × 2.21 m ≈ 2.66 m for a 100-inch 16:9 picture." } },
+        { "@type": "Question", "name": "How far should a projector be for a 100-inch screen?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A 100-inch 16:9 picture is about 2.21 m (87 in) wide. With a 1.2:1 throw ratio the lens goes about 2.66 m (8.7 ft) from the wall; with 1.5:1 about 3.32 m (10.9 ft); with a 0.5:1 short throw about 1.1 m (3.6 ft)." } },
+        { "@type": "Question", "name": "What if my projector doesn't list a throw ratio?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Project any picture with digital zoom and keystone turned off, measure the distance from the lens to the wall and the picture width, then divide: throw ratio = distance ÷ width." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #ffffff; --text: #151a2d; --dim: #5a6275; --accent: #3a2fc9;
+    --beam: #ffc94d; --border: #e2e5ee; --input: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0d1020; --card: #171b2e; --text: #eef0f7; --dim: #a3abc2; --accent: #8e86ff;
+      --beam: #ffc94d; --border: #2a3050; --input: #10142a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg);
+    color: var(--text); line-height: 1.6; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.2; margin: 8px 0 8px; }
+  h2 { font-size: 1.3rem; margin: 36px 0 8px; }
+  p.lead { color: var(--dim); margin-top: 0; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 20px 0; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 0.85rem; color: var(--dim); margin-bottom: 4px; }
+  input, select { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--input); color: var(--text); }
+  .seg { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .seg button { flex: 1; min-width: 140px; font: inherit; padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+    background: transparent; color: var(--text); cursor: pointer; }
+  .seg button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .results { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+  .res { background: var(--bg); border-radius: 12px; padding: 12px; }
+  .res b { display: block; font-size: 1.4rem; }
+  .res span { color: var(--dim); font-size: 0.85rem; }
+  svg { width: 100%; height: auto; margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  .cta { display: block; text-align: center; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700;
+    padding: 14px; border-radius: 12px; margin-top: 12px; }
+  .note { color: var(--dim); font-size: 0.85rem; }
+  footer { color: var(--dim); font-size: 0.85rem; text-align: center; margin-top: 40px; }
+  footer a, main a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Projector Throw Distance Calculator</h1>
+  <p class="lead">How far back for a 100-inch picture? How big will it be from 3 m? Enter your projector's throw ratio and get the distance and screen size instantly. Works for any brand.</p>
+
+  <section class="card" aria-label="Calculator">
+    <div class="seg" role="group" aria-label="Mode">
+      <button type="button" id="mDist" class="on">I know the distance</button>
+      <button type="button" id="mSize">I want a screen size</button>
+    </div>
+    <div class="row">
+      <div><label for="ratio">Throw ratio (e.g. 1.2 for 1.2:1)</label>
+        <input id="ratio" type="number" inputmode="decimal" min="0.1" max="5" step="0.01" value="1.2"></div>
+      <div><label for="aspect">Aspect ratio</label>
+        <select id="aspect"><option value="16:9">16:9</option><option value="16:10">16:10</option>
+          <option value="4:3">4:3</option><option value="2.35:1">2.35:1</option></select></div>
+      <div><label for="units">Units</label>
+        <select id="units"><option value="m">Metres / cm</option><option value="ft">Feet / inches</option></select></div>
+      <div><label for="val" id="valLabel">Lens-to-wall distance (m)</label>
+        <input id="val" type="number" inputmode="decimal" min="0.1" step="0.1" value="2.5"></div>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="res"><span>Screen size (diagonal)</span><b id="rDiag">–</b></div>
+      <div class="res"><span>Distance (lens to wall)</span><b id="rDist">–</b></div>
+      <div class="res"><span>Picture width</span><b id="rW">–</b></div>
+      <div class="res"><span>Picture height</span><b id="rH">–</b></div>
+    </div>
+    <svg viewBox="0 0 400 120" role="img" aria-label="Side view of projector and screen">
+      <rect x="30" y="50" width="26" height="20" rx="3" fill="var(--accent)"></rect>
+      <polygon id="beam" points="56,60 330,20 330,100" fill="var(--beam)" opacity="0.8"></polygon>
+      <rect x="330" y="15" width="5" height="90" fill="var(--text)"></rect>
+      <line x1="56" y1="112" x2="330" y2="112" stroke="var(--dim)"></line>
+      <text id="svgDist" x="193" y="108" text-anchor="middle" font-size="12" fill="var(--dim)"></text>
+    </svg>
+    <p class="note">Measure from the front of the lens, not the back of the projector. Turn off digital zoom and keystone: they shrink and soften the picture.</p>
+  </section>
+
+  <section class="card">
+    <strong>Set it up on your phone</strong>
+    <p class="note" style="margin:4px 0 0">The free BeamFit app (Android) does this offline, finds the throw ratio of projectors that don't list one, and adds focus and keystone test patterns, a level to square the picture, and a wall planner.</p>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.globalapps.beamfit&amp;referrer=utm_source%3Dweb%26utm_medium%3Dcalculator">Get it on Google Play</a>
+  </section>
+
+  <h2>How projector throw distance works</h2>
+  <p>Every projector has a <strong>throw ratio</strong>: the distance from the lens to the wall divided by the width of the picture. A 1.2:1 projector makes a picture 1 m wide from 1.2 m away.</p>
+  <p><strong>Distance = throw ratio × picture width</strong>, and <strong>picture width = distance ÷ throw ratio</strong>. For a 16:9 picture, the diagonal is about 1.147 × the width.</p>
+
+  <h2>Distance for a 100-inch screen (16:9)</h2>
+  <table>
+    <thead><tr><th>Throw ratio</th><th>Type</th><th>Distance</th></tr></thead>
+    <tbody>
+      <tr><td>0.25 : 1</td><td>Ultra short throw</td><td>0.55 m (1.8 ft)</td></tr>
+      <tr><td>0.5 : 1</td><td>Short throw</td><td>1.11 m (3.6 ft)</td></tr>
+      <tr><td>1.2 : 1</td><td>Typical mini projector</td><td>2.66 m (8.7 ft)</td></tr>
+      <tr><td>1.5 : 1</td><td>Typical home cinema</td><td>3.32 m (10.9 ft)</td></tr>
+      <tr><td>2.0 : 1</td><td>Long throw</td><td>4.43 m (14.5 ft)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>My projector doesn't list a throw ratio</h2>
+  <p>Many budget and mini projectors don't publish one, and clones sold under the same model name often differ. Measure it yourself in two minutes:</p>
+  <ol>
+    <li>Put the projector where it will stay and project any picture.</li>
+    <li>Turn off digital zoom and keystone, then focus.</li>
+    <li>Measure from the lens to the wall, and the picture width from edge to edge.</li>
+    <li>Throw ratio = distance ÷ width. Enter it in the calculator above.</li>
+  </ol>
+
+  <h2>Tips for a sharp, square picture</h2>
+  <ul>
+    <li>Level the projector instead of using digital keystone: keystone lowers sharpness and brightness.</li>
+    <li>Most mini projectors look sharpest between about 1.5 m and 3 m.</li>
+    <li>"Lumens" on budget boxes are rarely ANSI lumens. If your picture looks washed out, darken the room or make the picture smaller.</li>
+  </ul>
+
+  <p class="note">Results are calculations: projectors vary, so measure your own setup for the best accuracy. Not affiliated with any projector manufacturer.</p>
+
+  <footer>
+    <a href="../">Gold Apps Labz</a> · <a href="https://yashtandon007.github.io/beamfit-privacy/">BeamFit privacy policy</a>
+  </footer>
+</main>
+<script>
+(function () {
+  var mode = 'dist';
+  var $ = function (id) { return document.getElementById(id); };
+  var IN_PER_M = 39.3701;
+
+  function aspect() {
+    var p = $('aspect').value.split(':');
+    return parseFloat(p[1]) / parseFloat(p[0]); // height / width
+  }
+  function fmtLen(m) {
+    if ($('units').value === 'ft') {
+      var totalIn = Math.round(m * IN_PER_M);
+      return Math.floor(totalIn / 12) + "' " + (totalIn % 12) + '"';
+    }
+    return m >= 1 ? m.toFixed(2) + ' m' : Math.round(m * 100) + ' cm';
+  }
+  function fmtShort(m) {
+    return $('units').value === 'ft' ? Math.round(m * IN_PER_M) + ' in' : Math.round(m * 100) + ' cm';
+  }
+  function setLabel() {
+    var u = $('units').value === 'ft' ? (mode === 'dist' ? 'ft' : 'inches') : (mode === 'dist' ? 'm' : 'inches');
+    $('valLabel').textContent = mode === 'dist' ? 'Lens-to-wall distance (' + u + ')' : 'Screen size, diagonal (' + u + ')';
+  }
+  function calc() {
+    var r = parseFloat($('ratio').value), v = parseFloat($('val').value), k = aspect();
+    var diagFactor = Math.sqrt(1 + k * k);
+    if (!(r > 0) || !(v > 0)) { ['rDiag', 'rDist', 'rW', 'rH'].forEach(function (i) { $(i).textContent = '–'; }); return; }
+    var dist, width;
+    if (mode === 'dist') {
+      dist = $('units').value === 'ft' ? v / 3.28084 : v;
+      width = dist / r;
+    } else {
+      width = (v / IN_PER_M) / diagFactor;
+      dist = width * r;
+    }
+    var diagIn = width * diagFactor * IN_PER_M;
+    $('rDiag').textContent = Math.round(diagIn) + '"';
+    $('rDist').textContent = fmtLen(dist);
+    $('rW').textContent = fmtShort(width);
+    $('rH').textContent = fmtShort(width * k);
+    var half = Math.max(8, Math.min(45, 45 * (width * k) / Math.max(dist / r * k, width * k)));
+    $('beam').setAttribute('points', '56,60 330,' + (60 - half) + ' 330,' + (60 + half));
+    $('svgDist').textContent = fmtLen(dist);
+  }
+  function setMode(m) {
+    mode = m;
+    $('mDist').classList.toggle('on', m === 'dist');
+    $('mSize').classList.toggle('on', m === 'size');
+    $('val').value = m === 'dist' ? ($('units').value === 'ft' ? 8 : 2.5) : 100;
+    setLabel(); calc();
+  }
+  $('mDist').addEventListener('click', function () { setMode('dist'); });
+  $('mSize').addEventListener('click', function () { setMode('size'); });
+  $('units').addEventListener('change', function () { setMode(mode); });
+  ['ratio', 'aspect', 'val'].forEach(function (id) { $(id).addEventListener('input', calc); });
+  setLabel(); calc();
+})();
+</script>
+</body>
+</html>
